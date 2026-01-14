@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas - VictorBarber</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    
+    <script>
+        // Configuración de colores personalizada de Tailwind
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        barber: {
+                            primary: '#1a1a2e',
+                            secondary: '#16213e',
+                            accent: '#0f3460',
+                            highlight: '#e94560'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+        /* Estilos del Calendario y Hora */
+        .calendar-day.selected {
+            background-color: #e94560 !important;
+            color: white !important;
+        }
+        .calendar-day:hover:not(:disabled) {
+            background-color: #0f3460 !important;
+            color: white !important;
+        }
+        .time-slot.selected {
+            background-color: #e94560 !important;
+            color: white !important;
+            font-weight: 600;
+        }
+        .time-slot:hover {
+            background-color: #0f3460 !important;
+            color: white !important;
+        }
+        /* Resaltar selección de servicio */
+        .servicio.selected {
+             border-color: #e94560 !important;
+             border-width: 2px;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+    <nav class="bg-barber-primary text-white shadow-lg">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <i data-feather="scissors" class="w-8 h-8 text-barber-highlight"></i>
+                    <span class="font-bold text-2xl">VictorBarber</span>
+                </div>
+                </div>
+        </div>
+    </nav>
+
+    <section class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="md:flex">
+                    <div class="w-full md:w-1/2 p-8 border-b md:border-b-0 md:border-r border-gray-200">
+                        <h2 class="text-2xl font-bold mb-6 text-barber-primary">Selecciona tu Servicio</h2>
+                        <div class="space-y-4">
+                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-value="Corte Clásico ($14.000)">
+                                <div class="flex justify-between">
+                                    <div>
+                                        <h3 class="font-bold">Corte Clásico</h3>
+                                        <p class="text-sm text-gray-600">30-45 minutos</p>
+                                    </div>
+                                    <span class="font-bold text-barber-highlight">$14.000</span>
+                                </div>
+                            </div>
+                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-value="Afeitado de Barba ($8.000)">
+                                <div class="flex justify-between">
+                                    <div>
+                                        <h3 class="font-bold">Afeitado de Barba</h3>
+                                        <p class="text-sm text-gray-600">20-30 minutos</p>
+                                    </div>
+                                    <span class="font-bold text-barber-highlight">$8.000</span>
+                                </div>
+                            </div>
+                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-value="Depilación ($5.000)">
+                                <div class="flex justify-between">
+                                    <div>
+                                        <h3 class="font-bold">Depilación</h3>
+                                        <p class="text-sm text-gray-600">25-35 minutos</p>
+                                    </div>
+                                    <span class="font-bold text-barber-highlight">$5.000</span>
+                                </div>
+                            </div>
+                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-value="Corte y Barba ($18.000)">
+                                <div class="flex justify-between">
+                                    <div>
+                                        <h3 class="font-bold">Corte y Barba</h3>
+                                        <p class="text-sm text-gray-600">15-20 minutos</p>
+                                    </div>
+                                    <span class="font-bold text-barber-highlight">$18.000</span>
+                                </div>
+                            </div>
+                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-value="Cejas Semipermanentes ($12.000)">
+                                <div class="flex justify-between">
+                                    <div>
+                                        <h3 class="font-bold">Cejas Semipermanentes</h3>
+                                        <p class="text-sm text-gray-600">20-30 minutos</p>
+                                    </div>
+                                    <span class="font-bold text-barber-highlight">$12.000</span>
+                                </div>
+                            </div>
+                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-value="Tinte ($20.000)">
+                                <div class="flex justify-between">
+                                    <div>
+                                        <h3 class="font-bold">Tinte</h3>
+                                        <p class="text-sm text-gray-600">35-40 minutos</p>
+                                    </div>
+                                    <span class="font-bold text-barber-highlight">$20.000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full md:w-1/2 p-8">
+                        <h2 class="text-2xl font-bold mb-6 text-barber-primary">Reserva tu Cita</h2>
+                        <form id="booking-form">
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2" for="nombreCliente">Nombre Completo</label>
+                                <input class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-barber-highlight" type="text" id="nombreCliente" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2" for="telefonoCliente">Teléfono</label>
+                                <input class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-barber-highlight" type="tel" id="telefonoCliente" required>
+                            </div>
+                            <div class="mb-6">
+                              <label class="block text-gray-700 mb-2" for="fechaCita">
+                                   Fecha
+                                  </label>
+                                   <input type="date" id="fechaCita"
+                                                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-barber-highlight" required>
+                                            </div>
+                            <div class="mb-6">
+                                <label class="block text-gray-700 mb-2" for="horarioCita">Horario</label>
+                                <input type="time" id="horarioCita" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-barber-highlight" min="08:00" max="00:00" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2" for="barberoPreferido">Barbero Preferido (Opcional)</label>
+                                <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-barber-highlight" id="barberoPreferido">
+                                    <option value="Cualquier barbero">Cualquier barbero</option>
+                                    </select>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-gray-700 mb-2">Método de Pago</label>
+                                <div class="space-y-3">
+                                    <div class="flex items-center">
+                                        <input id="cash" name="payment" type="radio" value="Efectivo" class="h-4 w-4 text-barber-highlight focus:ring-barber-highlight" checked>
+                                        <label for="cash" class="ml-2 block text-sm text-gray-700">Efectivo</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input id="transfer" name="payment" type="radio" value="Transferencia Bancaria" class="h-4 w-4 text-barber-highlight focus:ring-barber-highlight">
+                                        <label for="transfer" class="ml-2 block text-sm text-gray-700">Transferencia Bancaria</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-barber-highlight hover:bg-red-700 text-white font-bold py-3 px-4 rounded transition-all">
+                                Continuar con el Pago
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="payment-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold mb-4 text-barber-primary">Instrucciones de Pago</h2>
+            <div id="cash-instructions" class="mb-6">
+                <p class="font-semibold mb-2">Pago en Efectivo:</p>
+                <p class="text-sm text-gray-600">Por favor, pendiente al día de su cita.</p>
+            </div>
+            <div id="transfer-instructions" class="mb-6 hidden">
+                <p class="font-semibold mb-2">Transferencia Bancaria:</p>
+                <p class="text-sm text-gray-600 mb-2">Nequi</p>
+                <p class="text-sm text-gray-600 mb-2">Cuenta: 3205374292</p>
+                 <p class="text-sm text-gray-600 mt-2">Envía el comprobante a nuestro WhatsApp: 3205374292</p>
+            </div>
+            
+            <div class="flex justify-between">
+                <button id="cancel-payment" class="px-4 py-2 border border-gray-300 rounded hover:bg-gray-100 transition-all">
+                    Cancelar
+                </button>
+                <button id="confirm-reservation" class="px-4 py-2 bg-barber-highlight text-white rounded hover:bg-red-700 transition-all">
+                    Confirmar y Notificar a VictorBarber
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="confirmation-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4 text-center">
+            <i data-feather="check-circle" class="w-16 h-16 text-green-500 mx-auto mb-4"></i>
+            <h2 class="text-2xl font-bold mb-2 text-barber-primary">¡Reserva Enviada!</h2>
+            <p class="mb-6" id="confirmation-details">Tu cita ha sido enviada. Por favor, revisa la nueva pestaña de WhatsApp y pulsa **ENVIAR** para notificar al negocio y finalizar la reserva.</p>
+            <button id="close-confirmation" class="px-4 py-2 bg-barber-highlight text-white rounded hover:bg-red-700 transition-all">
+                Cerrar
+            </button>
+        </div>
+    </div>
+
+    <footer class="bg-barber-secondary text-white py-8">
+        </footer>
+
+    <div class="mobile-menu hidden md:hidden fixed inset-0 bg-black bg-opacity-90 z-50">
+        </div>
+
+    <script>
+        // Variables para el calendario
+        let selectedDate = new Date();
+        let currentMonth = selectedDate.getMonth();
+        let currentYear = selectedDate.getFullYear();
+        const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+        // Función para generar el calendario del mes actual
+        function generateCalendar(month, year) {
+            const calendarGrid = document.getElementById('calendar-grid');
+            const monthYearSpan = document.getElementById('month-year');
+            
+            calendarGrid.innerHTML = ''; 
+            monthYearSpan.textContent = `${monthNames[month]} ${year}`;
+
+            const today = new Date();
+            const firstDayOfMonth = new Date(year, month, 1);
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            let firstDayIndex = (firstDayOfMonth.getDay() + 6) % 7; // Ajuste para que Lunes sea el primer día (índice 0)
+
+            // Añadir celdas vacías
+            for (let i = 0; i < firstDayIndex; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'h-8';
+                calendarGrid.appendChild(emptyDay);
+            }
+            
+            // Añadir días del mes
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('button');
+                dayElement.className = 'calendar-day h-8 rounded-full flex items-center justify-center hover:bg-barber-accent hover:text-white transition-all';
+                dayElement.textContent = day;
+                dayElement.type = 'button';
+
+                const currentDayDate = new Date(year, month, day);
+                // Compara solo la fecha (día, mes, año) para deshabilitar días pasados
+                if (currentDayDate < new Date(today.getFullYear(), today.getMonth(), today.getDate())) {
+                    dayElement.disabled = true;
+                    dayElement.classList.add('text-gray-300', 'cursor-not-allowed');
+                } else {
+                    dayElement.addEventListener('click', function() {
+                        // Remover selección anterior
+                        document.querySelectorAll('.calendar-day').forEach(btn => {
+                            btn.classList.remove('selected');
+                        });
+                        this.classList.add('selected');
+                        
+                        // 💾 GUARDAR LA FECHA COMPLETA (YYYY-MM-DD)
+                        const selectedMonth = (month + 1).toString().padStart(2, '0');
+                        const selectedDay = day.toString().padStart(2, '0');
+                        const fechaISO = `${year}-${selectedMonth}-${selectedDay}`;
+                        
+                        document.getElementById('fechaCita').value = fechaISO;
+                    });
+                }
+                
+                calendarGrid.appendChild(dayElement);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar Feather Icons y Calendario
+            feather.replace();
+            generateCalendar(currentMonth, currentYear);
+
+            // 1. Elementos clave para la reserva
+            const formReserva = document.getElementById('booking-form');
+            const btnConfirmarReserva = document.getElementById('confirm-reservation');
+            const servicios = document.querySelectorAll('.servicio');
+            
+            let servicioSeleccionado = 'No Especificado'; 
+
+            // 2. Lógica de selección de servicio
+            servicios.forEach(service => {
+                service.addEventListener('click', function() {
+                    servicios.forEach(item => {
+                        item.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                    
+                    // 💾 Almacenar el servicio y precio
+                    servicioSeleccionado = this.getAttribute('data-value');
+                });
+            });
+
+            // 3. Manejador del botón "Continuar con el Pago" (Muestra el Modal)
+            if (formReserva) {
+                formReserva.addEventListener('submit', function(e) {
+                    e.preventDefault(); 
+                    
+                    // Validación simple
+                    if (!servicioSeleccionado || document.getElementById('fechaCita').value === "") {
+                        alert("Por favor, selecciona un servicio y una fecha.");
+                        return; 
+                    }
+
+                    // Lógica para mostrar las instrucciones de pago
+                    const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+                    
+                    if (paymentMethod === 'Efectivo') {
+                         document.getElementById('cash-instructions').classList.remove('hidden');
+                         document.getElementById('transfer-instructions').classList.add('hidden');
+                    } else { // Transferencia Bancaria
+                         document.getElementById('cash-instructions').classList.add('hidden');
+                         document.getElementById('transfer-instructions').classList.remove('hidden');
+                    }
+                    
+                    document.getElementById('payment-modal').classList.remove('hidden');
+                });
+            }
+
+            // 4. Lógica del botón "Confirmar y Notificar" (¡AQUÍ SE ACTIVA WHATSAPP!)
+            if (btnConfirmarReserva) {
+                btnConfirmarReserva.addEventListener('click', function() {
+                    // A. Recoger los datos FINALES
+                    const nombre = document.getElementById('nombreCliente').value;
+                    const telefonoCliente = document.getElementById('telefonoCliente').value;
+                    const fecha = document.getElementById('fechaCita').value; // Formato YYYY-MM-DD
+                    const hora = document.getElementById('horarioCita').value;
+                    const barbero = document.getElementById('barberoPreferido').value;
+                    const pago = document.querySelector('input[name="payment"]:checked').value;
+                    
+                    // B. Número de WhatsApp del negocio
+                    const miNumeroWhatsApp = '573205374292'; // 🚨 REVISA y AJUSTA tu número CON código de país.
+
+                    // C. Crear el mensaje de notificación para el NEGOCIO
+                    let mensajeNotificacion = `¡Nueva Reserva de VictorBarber!
+
+*Cliente:* ${nombre}
+*Teléfono:* ${telefonoCliente}
+*Servicio:* ${servicioSeleccionado}
+*Fecha:* ${fecha} a las ${hora}
+*Pago:* ${pago};`;
+                    
+
+                    // D. Construir la URL y Abrir WhatsApp
+                    const urlWhatsApp = `https://wa.me/${miNumeroWhatsApp}?text=${encodeURIComponent(mensajeNotificacion)}`;
+                    window.open(urlWhatsApp, '_blank');
+                    
+                    // E. Finalizar el flujo de la web (mostrar confirmación)
+                    document.getElementById('payment-modal').classList.add('hidden');
+                    document.getElementById('confirmation-modal').classList.remove('hidden');
+                });
+            }
+
+            // 5. Manejadores de cierre de Modales
+            document.getElementById('cancel-payment').addEventListener('click', function() {
+                document.getElementById('payment-modal').classList.add('hidden');
+            });
+            
+            document.getElementById('close-confirmation').addEventListener('click', function() {
+                document.getElementById('confirmation-modal').classList.add('hidden');
+            });
+            
+            // 6. Lógica del menú móvil 
+            const mobileMenuButton = document.querySelector('.mobile-menu-button');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const mobileMenuClose = document.querySelector('.mobile-menu-close');
+            
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.remove('hidden');
+            });
+            
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contabilidad - VictorBarber</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              barber: {
+                primary: '#1a1a2e',
+                secondary: '#16213e',
+                accent: '#0f3460',
+                highlight: '#e94560'
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+      body {
+        font-family: 'Poppins', sans-serif;
+      }
+      .nav-link:hover {
+        color: #e94560 !important;
+      }
+      .transition-all {
+        transition: all 0.3s ease;
+      }
+      .dashboard-card {
+        border-left: 4px solid;
+      }
+      .income-card {
+        border-left-color: #10B981;
+      }
+      .expense-card {
+        border-left-color: #EF4444;
+      }
+      .inventory-card {
+        border-left-color: #3B82F6;
+      }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Navigation -->
+    <nav class="bg-barber-primary text-white shadow-lg">
+      <div class="container mx-auto px-6 py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-4">
+            <i data-feather="scissors" class="w-8 h-8 text-barber-highlight"></i>
+            <span class="font-bold text-2xl">VictorBarber</span>
+          </div>
+          <div class="hidden md:flex items-center space-x-8">
+            <a href="index.html" class="nav-link text-gray-300 hover:text-barber-highlight transition-all">Inicio</a>
+            <a href="servicios.html" class="nav-link text-gray-300 hover:text-barber-highlight transition-all">Servicios</a>
+            <a href="contabilidad.html" class="nav-link text-white hover:text-barber-highlight transition-all">Contabilidad</a>
+            <a href="registro.html" class="nav-link text-gray-300 hover:text-barber-highlight transition-all">Registro</a>
+          </div>
+          <div class="md:hidden">
+            <button class="outline-none mobile-menu-button">
+              <i data-feather="menu" class="w-6 h-6"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+      <h1 class="text-3xl font-bold text-barber-primary mb-8">Control Contable</h1>
+      
+      <!-- Dashboard Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <!-- Income Card -->
+        <div class="dashboard-card income-card bg-white p-6 rounded-lg shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-gray-500">Ingresos del Mes</p>
+              <h2 class="text-2xl font-bold text-gray-800">$5,420.00</h2>
+            </div>
+            <div class="bg-green-100 p-3 rounded-full">
+              <i data-feather="dollar-sign" class="w-6 h-6 text-green-600"></i>
+            </div>
+          </div>
+          <div class="mt-4">
+            <p class="text-green-600 flex items-center">
+              <i data-feather="trending-up" class="w-4 h-4 mr-1"></i>
+              <span>12% vs mes anterior</span>
+            </p>
+          </div>
+        </div>
+        
+        <!-- Expense Card -->
+        <div class="dashboard-card expense-card bg-white p-6 rounded-lg shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-gray-500">Gastos del Mes</p>
+              <h2 class="text-2xl font-bold text-gray-800">$1,230.00</h2>
+            </div>
+            <div class="bg-red-100 p-3 rounded-full">
+              <i data-feather="credit-card" class="w-6 h-6 text-red-600"></i>
+            </div>
+          </div>
+          <div class="mt-4">
+            <p class="text-red-600 flex items-center">
+              <i data-feather="trending-down" class="w-4 h-4 mr-1"></i>
+              <span>8% vs mes anterior</span>
+            </p>
+          </div>
+        </div>
+        
+        <!-- Inventory Card -->
+        <div class="dashboard-card inventory-card bg-white p-6 rounded-lg shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-gray-500">Productos en Inventario</p>
+              <h2 class="text-2xl font-bold text-gray-800">47</h2>
+            </div>
+            <div class="bg-blue-100 p-3 rounded-full">
+              <i data-feather="package" class="w-6 h-6 text-blue-600"></i>
+            </div>
+          </div>
+          <div class="mt-4">
+            <p class="text-blue-600 flex items-center">
+              <i data-feather="alert-circle" class="w-4 h-4 mr-1"></i>
+              <span>5 productos por agotarse</span>
+            </p>
+          </div>
+        </div>
+      </div>
+     
+      <!-- Transactions and Inventory -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Recent Transactions -->
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl font-semibold text-gray-800">Registro Diario</h2>
+            <button class="bg-barber-accent hover:bg-barber-primary text-white px-4 py-2 rounded transition-all">
+              <i data-feather="plus" class="w-4 h-4 mr-1"></i>
+              Nuevo Registro
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Descripción</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Monto</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-gray-200">
+                <tr>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Hoy</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Corte Clásico x2</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Ingreso</span>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">$5.0000</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Hoy</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Compra productos</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Gasto</span>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">$12.0000</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Ayer</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Afeitado de Barba</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Ingreso</span>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">$20.000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+        <!-- Inventory Management -->
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl font-semibold text-gray-800">Control de Inventario</h2>
+            <button class="bg-barber-accent hover:bg-barber-primary text-white px-4 py-2 rounded transition-all">
+              <i data-feather="plus" class="w-4 h-4 mr-1"></i>
+              Agregar Producto
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Producto</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cantidad</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Última Compra</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-gray-200">
+                <tr>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Aceite para Barba</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">12</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">15/05/2023</td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Disponible</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Gel para Cabello</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">10/05/2023</td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Por agotarse</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Toallas Desechables</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">05/05/2023</td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Bajo Stock</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Monthly Report Section -->
+      <div class="bg-white p-6 rounded-lg shadow-sm mt-8">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-xl font-semibold text-gray-800">Reporte Mensual</h2>
+          <div class="flex space-x-2">
+            <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded transition-all">
+              <i data-feather="download" class="w-4 h-4 mr-1"></i>
+              Exportar
+            </button>
+            <select class="bg-gray-200 border border-gray-300 text-gray-700 py-2 px-4 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500">
+              <option>Mayo 2023</option>
+              <option>Abril 2023</option>
+              <option>Marzo 2023</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-gray-50 p-4 rounded-lg">
+            <h3 class="text-lg font-medium text-gray-800 mb-2">Ingresos Totales</h3>
+            <p class="text-2xl font-bold text-green-600">$5,420.00</p>
+            <p class="text-sm text-gray-500 mt-1">+12% vs mes anterior</p>
+          </div>
+          <div class="bg-gray-50 p-4 rounded-lg">
+            <h3 class="text-lg font-medium text-gray-800 mb-2">Gastos Totales</h3>
+            <p class="text-2xl font-bold text-red-600">$1,230.00</p>
+            <p class="text-sm text-gray-500 mt-1">-8% vs mes anterior</p>
+          </div>
+          <div class="bg-gray-50 p-4 rounded-lg">
+            <h3 class="text-lg font-medium text-gray-800 mb-2">Utilidad Neta</h3>
+            <p class="text-2xl font-bold text-blue-600">$4,190.00</p>
+            <p class="text-sm text-gray-500 mt-1">+18% vs mes anterior</p>
+          </div>
+        </div>
+        <div class="mt-6">
+          <canvas id="monthlyChart" height="150"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-barber-secondary text-white py-8 mt-12">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div class="flex items-center space-x-4 mb-4 md:mb-0">
+            <i data-feather="scissors" class="w-8 h-8 text-barber-highlight"></i>
+            <span class="font-bold text-xl">The Fancy Barber</span>
+          </div>
+          <p class="text-gray-400">© 2023 VictorBarber. Todos los derechos reservados.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Menu (hidden by default) -->
+    <div class="mobile-menu hidden md:hidden fixed inset-0 bg-black bg-opacity-90 z-50">
+      <div class="flex justify-end p-4">
+        <button class="mobile-menu-close">
+          <i data-feather="x" class="w-8 h-8 text-white"></i>
+        </button>
+      </div>
+      <div class="flex flex-col items-center justify-center h-full space-y-8">
+        <a href="index.html" class="text-white text-2xl hover:text-barber-highlight transition-all">Inicio</a>
+        <a href="servicios.html" class="text-white text-2xl hover:text-barber-highlight transition-all">Servicios</a>
+        <a href="contabilidad.html" class="text-white text-2xl hover:text-barber-highlight transition-all">Contabilidad</a>
+        <a href="registro.html" class="text-white text-2xl hover:text-barber-highlight transition-all">Registro</a>
+      </div>
+    </div>
+
+    <script>
+      // Mobile menu toggle
+      const mobileMenuButton = document.querySelector('.mobile-menu-button');
+      const mobileMenu = document.querySelector('.mobile-menu');
+      const mobileMenuClose = document.querySelector('.mobile-menu-close');
+      
+      mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.remove('hidden');
+      });
+      
+      mobileMenuClose.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+      
+      // Initialize Feather Icons
+      feather.replace();
+      
+      // Charts
+      document.addEventListener('DOMContentLoaded', function() {
+        // Finance Chart
+        const financeCtx = document.getElementById('financeChart').getContext('2d');
+        const financeChart = new Chart(financeCtx, {
+          type: 'bar',
+          data: {
+            labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+            datasets: [
+              {
+                label: 'Ingresos',
+                data: [450, 520, 480, 620, 750, 900],
+                backgroundColor: '#10B981',
+                borderRadius: 4
+              },
+              {
+                label: 'Gastos',
+                data: [120, 150, 90, 200, 180, 100],
+                backgroundColor: '#EF4444',
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'top',
+              },
+            },
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+        
+        // Inventory Chart
+        const inventoryCtx = document.getElementById('inventoryChart').getContext('2d');
+        const inventoryChart = new Chart(inventoryCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Disponible', 'Por agotarse', 'Bajo stock'],
+            datasets: [{
+              data: [32, 5, 10],
+              backgroundColor: [
+                '#10B981',
+                '#F59E0B',
+                '#EF4444'
+              ],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'bottom',
+              }
+            }
+          }
+        });
+        
+        // Monthly Chart
+        const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+        const monthlyChart = new Chart(monthlyCtx, {
+          type: 'line',
+          data: {
+            labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
+            datasets: [
+              {
+                label: 'Ingresos',
+                data: [1200, 1400, 1600, 2200],
+                borderColor: '#10B981',
+                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                fill: true,
+                tension: 0.3
+              },
+              {
+                label: 'Gastos',
+                data: [400, 300, 250, 280],
+                borderColor: '#EF4444',
+                backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                fill: true,
+                tension: 0.3
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'top',
+              },
+            },
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+      });
+    </script>
+</body>
+</html>

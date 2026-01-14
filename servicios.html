@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios - VictorBarber</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              barber: {
+                primary: '#1a1a2e',
+                secondary: '#16213e',
+                accent: '#0f3460',
+                highlight: '#e94560'
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+      body {
+        font-family: 'Poppins', sans-serif;
+      }
+      .nav-link:hover {
+        color: #e94560 !important;
+      }
+      .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+      .transition-all {
+        transition: all 0.3s ease;
+      }
+      .price-tag {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background-color: #e94560;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.1rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Navigation -->
+    <nav class="bg-barber-primary text-white shadow-lg">
+      <div class="container mx-auto px-6 py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-4">
+            <i data-feather="scissors" class="w-8 h-8 text-barber-highlight"></i>
+            <span class="font-bold text-2xl">VictorBarber</span>
+          </div>
+          <div class="hidden md:flex items-center space-x-8">
+            <a href="index.html" class="nav-link text-gray-300 hover:text-barber-highlight transition-all">Inicio</a>
+            <a href="servicios.html" class="nav-link text-white hover:text-barber-highlight transition-all">Servicios</a>
+            <a href="galeria.html" class="nav-link text-gray-300 hover:text-barber-highlight transition-all">Galería</a>
+            <a href="contabilidad.html" class="nav-link text-gray-300 hover:text-barber-highlight transition-all">Contabilidad</a>
+            <!--<a href="registro.html" class="nav-link text-white hover:text-barber-highlight transition-all">Registro</a>-->
+            <a href="reservas.html" class="nav-link text-white hover:text-barber-highlight transition-all">Reservas</a>
+             <a href="login.html" class="nav-link text-white hover:text-barber-highlight transition-all">login</a>
+</div>
+          <div class="md:hidden">
+            <button class="outline-none mobile-menu-button">
+              <i data-feather="menu" class="w-6 h-6"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Services Hero -->
+    <section class="bg-barber-primary text-white py-16">
+      <div class="container mx-auto px-6 text-center">
+        <h1 class="text-3xl md:text-5xl font-bold mb-4">NUESTROS SERVICIOS</h1>
+        <p class="text-xl max-w-2xl mx-auto">Descubre nuestra amplia gama de servicios diseñados para realzar tu estilo y confianza.</p>
+      </div>
+    </section>
+
+    <!-- All Services -->
+    <section class="py-20">
+      <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Service 1 -->
+          <div class="service-card bg-white rounded-lg shadow-md overflow-hidden relative transition-all">
+            <div class="price-tag">$14K</div>
+            <div class="h-48 overflow-hidden">
+              <img src="imagenes/corte1.jpeg" alt="Corte Clásico" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2 text-barber-primary">Corte Clásico</h3>
+              <p class="text-gray-600 mb-4">El corte de cabello tradicional con tijera y máquina, terminado con un afeitado al ras con navaja.</p>
+              <div class="flex items-center text-sm text-gray-500 mb-3">
+                <i data-feather="clock" class="w-4 h-4 mr-2"></i>
+                <span>30-45 minutos</span>
+              </div>
+              <a href="reservas.html" class="w-full bg-barber-accent hover:bg-barber-primary text-white py-2 rounded transition-all flex items-center justify-center">
+               Reservar Ahora
+              </a>
+              <!--<button class="w-full bg-barber-accent hover:bg-barber-primary text-white py-2 rounded transition-all">
+                /button>-->
+            </div>
+          </div>
+          
+          <!-- Service 2 -->
+          <div class="service-card bg-white rounded-lg shadow-md overflow-hidden relative transition-all">
+            <div class="price-tag">$8K</div>
+            <div class="h-48 overflow-hidden">
+              <img src="imagenes/barba.jpeg" alt="Afeitado de Barba" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2 text-barber-primary">Afeitado de Barba</h3>
+              <p class="text-gray-600 mb-4">Un afeitado clásico con toallas calientes, espuma caliente y un acabado con loción refrescante.</p>
+              <div class="flex items-center text-sm text-gray-500 mb-3">
+                <i data-feather="clock" class="w-4 h-4 mr-2"></i>
+                <span>20-30 minutos</span>
+              </div>
+              <a href="reservas.html" class="w-full bg-barber-accent hover:bg-barber-primary text-white py-2 rounded transition-all flex items-center justify-center">
+               Reservar Ahora
+              </a>
+              <!--<button class="w-full bg-barber-accent hover:bg-barber-primary text-white py-2 rounded transition-all">
+                Reservar Ahora
+              </button>-->
+            </div>
+          </div>
+          
+          <!-- Service 3 -->
+          <div class="service-card bg-white rounded-lg shadow-md overflow-hidden relative transition-all">
+            <div class="price-tag">$5K</div>
+            <div class="h-48 overflow-hidden">
+              <img src="imagenes/cejas.jpeg" alt="Tratamiento Capilar" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+             <h3 class="text-xl font-bold mb-2 text-barber-primary">Depilacion de cejas</h3>
+              <p class="text-gray-600 mb-4">El diseño de cejas,es una solución natural y duradera para el realce de las cejas.</p>
+              <div class="flex items-center text-sm text-gray-500 mb-3">
+                <i data-feather="clock" class="w-4 h-4 mr-2"></i>
+                <span>10-15 minutos</span>
+              </div>
+              <button class="w-full bg-barber-accent hover:bg-barber-primary text-white py-2 rounded transition-all">
+                Reservar Ahora
+              </button>
+            </div>
+          </div>
+          
+          <!-- Service 4 -->
+          <div class="service-card bg-white rounded-lg shadow-md overflow-hidden relative transition-all">
+            <div class="price-tag">$18K</div>
+            <div class="h-48 overflow-hidden">
+              <img src="imagenes/corte5.jpeg" alt="Corte y Barba" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2 text-barber-primary">Corte y Barba</h3>
+              <p class="text-gray-600 mb-4">Combo completo que incluye corte de cabello y arreglo de barba para un look impecable.</p>
+              <div class="flex items-center text-sm text-gray-500 mb-3">
+                <i data-feather="clock" class="w-4 h-4 mr-2"></i>
+                <span>60-75 minutos</span>
+              </div>
+              <button class="w-full bg-barber-accent hover:bg-barber-primary text-white py-2 rounded transition-all">
+                Reservar Ahora
+              </button>
+            </div>
+          </div>
+          
+          <!-- Service 5 -->
+          <div class="service-card bg-white rounded-lg shadow-md overflow-hidden relative transition-all">
+            <div class="price-tag">$12K</div>
+            <div class="h-48 overflow-hidden">
+              <img src="imagenes/cejas2.jpeg" alt="Recorte de Barba" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2 text-barber-primary">cejas semipermanentes</h3>
+              <p class="text-gray-600 mb-4">Dale forma y estilo a tu cejas semipermanentes con nuestras técnicas profesionales.</p>
+              <div class="flex items-center text-sm text-gray-500 mb-3">
+                <i data-feather="clock" class="w-4 h-4 mr-2"></i>
+                <span>15-25 minutos</span>
+              </div>
+              <button class="w-full bg-barber-accent hover:bg-barber-primary text-white py-2 rounded transition-all">
+                Reservar Ahora
+              </button>
+            </div>
+          </div>
+          
+          <!-- Service 6 -->
+          <div class="service-card bg-white rounded-lg shadow-md overflow-hidden relative transition-all">
+            <div class="price-tag">$20K</div>
+            <div class="h-48 overflow-hidden">
+              <img src="imagenes/tinte2.jpeg" alt="Tinte para Barba" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2 text-barber-primary">Tinte</h3>
+              <p class="text-gray-600 mb-4">Cubre las canas o cambia el color de tu barba con nuestros tintes de alta calidad.</p>
+              <div class="flex items-center text-sm text-gray-500 mb-3">
+                <i data-feather="clock" class="w-4 h-4 mr-2"></i>
+                <span>30-45 minutos</span>
+              </div>
+              <button class="w-full bg-barber-accent hover:bg-barber-primary text-white py-2 rounded transition-all">
+                Reservar Ahora
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 bg-barber-highlight text-white">
+      <div class="container mx-auto px-6 text-center">
+        <h2 class="text-2xl md:text-3xl font-bold mb-6">¿LISTO PARA TU PRÓXIMO CORTE?</h2>
+        <p class="text-xl mb-8 max-w-2xl mx-auto">Reserva tu cita ahora y experimenta el arte de la barbería tradicional.</p>
+        <a href="reservas.html" class="bg-white hover:bg-gray-100 text-barber-highlight font-bold py-3 px-8 rounded-full transition-all">
+          Reservar Cita
+        </a>
+</div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-barber-secondary text-white py-8">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div class="flex items-center space-x-4 mb-4 md:mb-0">
+            <i data-feather="scissors" class="w-8 h-8 text-barber-highlight"></i>
+            <span class="font-bold text-xl">VictorBarber</span>
+          </div>
+          <p class="text-gray-400">© 2025 HDPB. Todos los derechos reservados.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Menu (hidden by default) -->
+    <div class="mobile-menu hidden md:hidden fixed inset-0 bg-black bg-opacity-90 z-50">
+      <div class="flex justify-end p-4">
+        <button class="mobile-menu-close">
+          <i data-feather="x" class="w-8 h-8 text-white"></i>
+        </button>
+      </div>
+      <div class="flex flex-col items-center justify-center h-full space-y-8">
+            <a href="index.html" class="text-white text-2xl hover:text-barber-highlight transition-all">Inicio</a>
+            <a href="servicios.html" class="text-white text-2xl hover:text-barber-highlight transition-all">Servicios</a>
+            <a href="galeria.html" class="text-white text-2xl hover:text-barber-highlight transition-all">Galería</a>
+            <a href="contabilidad.html" class="text-white text-2xl hover:text-barber-highlight transition-all">Contabilidad</a>
+            <!--<a href="registro.html" class="text-white text-2xl hover:text-barber-highlight transition-all">Registro</a>-->
+            <a href="reservas.html" class="text-white text-2xl hover:text-barber-highlight transition-all">Reservas</a>
+</div>
+    </div>
+
+    <script>
+      // Mobile menu toggle
+      const mobileMenuButton = document.querySelector('.mobile-menu-button');
+      const mobileMenu = document.querySelector('.mobile-menu');
+      const mobileMenuClose = document.querySelector('.mobile-menu-close');
+      
+      mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.remove('hidden');
+      });
+      
+      mobileMenuClose.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+      
+      // Initialize Feather Icons
+      feather.replace();
+    </script>
+</body>
+</html>
