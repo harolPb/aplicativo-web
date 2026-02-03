@@ -67,7 +67,7 @@
             <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-4">
                     <i data-feather="scissors" class="w-8 h-8 text-barber-highlight"></i>
-                    <span class="font-bold text-2xl">VictorBarber</span>
+                    <span class="font-bold text-2xl" data-shop-name>VictorBarber</span>
                 </div>
                 </div>
         </div>
@@ -80,58 +80,58 @@
                     <div class="w-full md:w-1/2 p-8 border-b md:border-b-0 md:border-r border-gray-200">
                         <h2 class="text-2xl font-bold mb-6 text-barber-primary">Selecciona tu Servicio</h2>
                         <div class="space-y-4">
-                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-value="Corte Clásico ($14.000)">
+                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-service-id="corte-clasico" data-service-name="Corte Clásico">
                                 <div class="flex justify-between">
                                     <div>
                                         <h3 class="font-bold">Corte Clásico</h3>
                                         <p class="text-sm text-gray-600">30-45 minutos</p>
                                     </div>
-                                    <span class="font-bold text-barber-highlight">$14.000</span>
+                                    <span class="font-bold text-barber-highlight service-price" data-service-id="corte-clasico">$14.000</span>
                                 </div>
                             </div>
-                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-value="Afeitado de Barba ($8.000)">
+                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-service-id="afeitado-barba" data-service-name="Afeitado de Barba">
                                 <div class="flex justify-between">
                                     <div>
                                         <h3 class="font-bold">Afeitado de Barba</h3>
                                         <p class="text-sm text-gray-600">20-30 minutos</p>
                                     </div>
-                                    <span class="font-bold text-barber-highlight">$8.000</span>
+                                    <span class="font-bold text-barber-highlight service-price" data-service-id="afeitado-barba">$8.000</span>
                                 </div>
                             </div>
-                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-value="Depilación ($5.000)">
+                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-service-id="depilacion-cejas" data-service-name="Depilación de cejas">
                                 <div class="flex justify-between">
                                     <div>
                                         <h3 class="font-bold">Depilación</h3>
                                         <p class="text-sm text-gray-600">25-35 minutos</p>
                                     </div>
-                                    <span class="font-bold text-barber-highlight">$5.000</span>
+                                    <span class="font-bold text-barber-highlight service-price" data-service-id="depilacion-cejas">$5.000</span>
                                 </div>
                             </div>
-                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-value="Corte y Barba ($18.000)">
+                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-service-id="corte-barba" data-service-name="Corte y Barba">
                                 <div class="flex justify-between">
                                     <div>
                                         <h3 class="font-bold">Corte y Barba</h3>
                                         <p class="text-sm text-gray-600">15-20 minutos</p>
                                     </div>
-                                    <span class="font-bold text-barber-highlight">$18.000</span>
+                                    <span class="font-bold text-barber-highlight service-price" data-service-id="corte-barba">$18.000</span>
                                 </div>
                             </div>
-                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-value="Cejas Semipermanentes ($12.000)">
+                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-service-id="cejas-semipermanentes" data-service-name="Cejas Semipermanentes">
                                 <div class="flex justify-between">
                                     <div>
                                         <h3 class="font-bold">Cejas Semipermanentes</h3>
                                         <p class="text-sm text-gray-600">20-30 minutos</p>
                                     </div>
-                                    <span class="font-bold text-barber-highlight">$12.000</span>
+                                    <span class="font-bold text-barber-highlight service-price" data-service-id="cejas-semipermanentes">$12.000</span>
                                 </div>
                             </div>
-                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-value="Tinte ($20.000)">
+                            <div class="servicio border border-gray-200 rounded-lg p-4 hover:border-barber-highlight transition-all cursor-pointer" data-service-id="tinte" data-service-name="Tinte">
                                 <div class="flex justify-between">
                                     <div>
                                         <h3 class="font-bold">Tinte</h3>
                                         <p class="text-sm text-gray-600">35-40 minutos</p>
                                     </div>
-                                    <span class="font-bold text-barber-highlight">$20.000</span>
+                                    <span class="font-bold text-barber-highlight service-price" data-service-id="tinte">$20.000</span>
                                 </div>
                             </div>
                         </div>
@@ -244,6 +244,10 @@
         function generateCalendar(month, year) {
             const calendarGrid = document.getElementById('calendar-grid');
             const monthYearSpan = document.getElementById('month-year');
+
+            if (!calendarGrid || !monthYearSpan) {
+                return;
+            }
             
             calendarGrid.innerHTML = ''; 
             monthYearSpan.textContent = `${monthNames[month]} ${year}`;
@@ -293,6 +297,48 @@
             }
         }
 
+        const DEFAULT_CONFIG = {
+            shopName: 'VictorBarber',
+            services: {
+                'corte-clasico': { name: 'Corte Clásico', price: 14000, imageUrl: 'imagenes/corte1.jpeg' },
+                'afeitado-barba': { name: 'Afeitado de Barba', price: 8000, imageUrl: 'imagenes/barba.jpeg' },
+                'depilacion-cejas': { name: 'Depilación de cejas', price: 5000, imageUrl: 'imagenes/cejas.jpeg' },
+                'corte-barba': { name: 'Corte y Barba', price: 18000, imageUrl: 'imagenes/corte5.jpeg' },
+                'cejas-semipermanentes': { name: 'Cejas Semipermanentes', price: 12000, imageUrl: 'imagenes/cejas2.jpeg' },
+                'tinte': { name: 'Tinte', price: 20000, imageUrl: 'imagenes/tinte2.jpeg' }
+            }
+        };
+
+        const getStoredConfig = () => {
+            try {
+                return JSON.parse(localStorage.getItem('barberiaConfig')) || {};
+            } catch (error) {
+                return {};
+            }
+        };
+
+        const getMergedConfig = () => {
+            const stored = getStoredConfig();
+            return {
+                ...DEFAULT_CONFIG,
+                ...stored,
+                services: {
+                    ...DEFAULT_CONFIG.services,
+                    ...(stored.services || {})
+                }
+            };
+        };
+
+        const formatPrice = (value) => new Intl.NumberFormat('es-CO').format(value);
+
+        const getStoredList = (key) => {
+            try {
+                return JSON.parse(localStorage.getItem(key)) || [];
+            } catch (error) {
+                return [];
+            }
+        };
+
         document.addEventListener('DOMContentLoaded', function() {
             // Inicializar Feather Icons y Calendario
             feather.replace();
@@ -303,7 +349,21 @@
             const btnConfirmarReserva = document.getElementById('confirm-reservation');
             const servicios = document.querySelectorAll('.servicio');
             
-            let servicioSeleccionado = 'No Especificado'; 
+            let servicioSeleccionado = null;
+            let servicioSeleccionadoId = null;
+            const config = getMergedConfig();
+
+            document.querySelectorAll('[data-shop-name]').forEach((element) => {
+                element.textContent = config.shopName;
+            });
+
+            document.querySelectorAll('.service-price').forEach((element) => {
+                const serviceId = element.dataset.serviceId;
+                const service = config.services[serviceId];
+                if (service) {
+                    element.textContent = `$${formatPrice(service.price)}`;
+                }
+            });
 
             // 2. Lógica de selección de servicio
             servicios.forEach(service => {
@@ -313,8 +373,14 @@
                     });
                     this.classList.add('selected');
                     
-                    // 💾 Almacenar el servicio y precio
-                    servicioSeleccionado = this.getAttribute('data-value');
+                    const serviceId = this.dataset.serviceId;
+                    const serviceName = this.dataset.serviceName;
+                    const serviceConfig = config.services[serviceId];
+
+                    if (serviceId && serviceName && serviceConfig) {
+                        servicioSeleccionado = `${serviceName} ($${formatPrice(serviceConfig.price)})`;
+                        servicioSeleccionadoId = serviceId;
+                    }
                 });
             });
 
@@ -354,23 +420,42 @@
                     const hora = document.getElementById('horarioCita').value;
                     const barbero = document.getElementById('barberoPreferido').value;
                     const pago = document.querySelector('input[name="payment"]:checked').value;
+                    const config = getMergedConfig();
+                    const selectedService = config.services[servicioSeleccionadoId] || {};
+                    const precioServicio = selectedService.price || 0;
                     
                     // B. Número de WhatsApp del negocio
                     const miNumeroWhatsApp = '573205374292'; // 🚨 REVISA y AJUSTA tu número CON código de país.
 
                     // C. Crear el mensaje de notificación para el NEGOCIO
-                    let mensajeNotificacion = `¡Nueva Reserva de VictorBarber!
+                    let mensajeNotificacion = `¡Nueva Reserva de ${config.shopName}!
 
 *Cliente:* ${nombre}
 *Teléfono:* ${telefonoCliente}
 *Servicio:* ${servicioSeleccionado}
 *Fecha:* ${fecha} a las ${hora}
-*Pago:* ${pago};`;
+*Pago:* ${pago}
+*Barbero:* ${barbero}`;
                     
 
                     // D. Construir la URL y Abrir WhatsApp
                     const urlWhatsApp = `https://wa.me/${miNumeroWhatsApp}?text=${encodeURIComponent(mensajeNotificacion)}`;
                     window.open(urlWhatsApp, '_blank');
+
+                    const reservas = getStoredList('barberiaReservas');
+                    reservas.push({
+                        id: Date.now(),
+                        customerName: nombre,
+                        customerPhone: telefonoCliente,
+                        serviceId: servicioSeleccionadoId,
+                        serviceName: selectedService.name || servicioSeleccionado,
+                        price: precioServicio,
+                        date: fecha,
+                        time: hora,
+                        barber: barbero,
+                        paymentMethod: pago
+                    });
+                    localStorage.setItem('barberiaReservas', JSON.stringify(reservas));
                     
                     // E. Finalizar el flujo de la web (mostrar confirmación)
                     document.getElementById('payment-modal').classList.add('hidden');
@@ -391,14 +476,18 @@
             const mobileMenuButton = document.querySelector('.mobile-menu-button');
             const mobileMenu = document.querySelector('.mobile-menu');
             const mobileMenuClose = document.querySelector('.mobile-menu-close');
-            
-            mobileMenuButton.addEventListener('click', () => {
-                mobileMenu.classList.remove('hidden');
-            });
-            
-            mobileMenuClose.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
+
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.remove('hidden');
+                });
+            }
+
+            if (mobileMenuClose && mobileMenu) {
+                mobileMenuClose.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            }
         });
     </script>
 </body>
