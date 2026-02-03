@@ -57,7 +57,7 @@
         <div class="flex items-center justify-between">
           <div class="flex items-center space-x-4">
             <i data-feather="scissors" class="w-8 h-8 text-barber-highlight"></i>
-            <span class="font-bold text-2xl">VictorBarber</span>
+            <span class="font-bold text-2xl" data-shop-name>VictorBarber</span>
           </div>
           <div class="hidden md:flex items-center space-x-8">
             <a href="index.html" class="nav-link text-gray-300 hover:text-barber-highlight transition-all">Inicio</a>
@@ -137,7 +137,110 @@
           </div>
         </div>
       </div>
+
+      <!-- Admin Settings -->
+      <div class="bg-white p-6 rounded-lg shadow-sm mb-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
+          <div>
+            <h2 class="text-xl font-semibold text-gray-800">Panel de administrador</h2>
+            <p class="text-sm text-gray-500">Actualiza el nombre de la barbería y los precios visibles en web y móvil.</p>
+          </div>
+          <div class="flex items-center space-x-3">
+            <button id="reset-config" type="button" class="px-4 py-2 border border-gray-300 rounded hover:bg-gray-50 transition-all">
+              Restablecer valores
+            </button>
+          </div>
+        </div>
+        <form id="admin-settings-form" class="space-y-6">
+          <div>
+            <label for="shop-name-input" class="block text-sm font-medium text-gray-700 mb-2">Nombre de la barbería</label>
+            <input id="shop-name-input" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-barber-highlight" placeholder="Nombre de la barbería">
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-gray-700 mb-3">Precios de servicios (COP) e imagen</h3>
+            <div id="service-price-fields" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <button type="submit" class="bg-barber-accent hover:bg-barber-primary text-white px-6 py-2 rounded transition-all">
+              Guardar cambios
+            </button>
+            <span id="admin-save-status" class="text-sm text-green-600 hidden">Cambios guardados correctamente.</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Inventory Summary -->
+      <div class="bg-white p-6 rounded-lg shadow-sm mb-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
+          <div>
+            <h2 class="text-xl font-semibold text-gray-800">Inventario de servicios e insumos</h2>
+            <p class="text-sm text-gray-500">Seguimiento automático por día, semana y mes con base en las reservas e insumos registrados.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-gray-50 p-4 rounded-lg">
+            <h3 class="text-sm font-semibold text-gray-700 mb-2">Hoy</h3>
+            <p class="text-2xl font-bold text-barber-primary" id="daily-services">0 servicios</p>
+            <p class="text-sm text-gray-500" id="daily-insumos">0 insumos registrados</p>
+          </div>
+          <div class="bg-gray-50 p-4 rounded-lg">
+            <h3 class="text-sm font-semibold text-gray-700 mb-2">Semana</h3>
+            <p class="text-2xl font-bold text-barber-primary" id="weekly-services">0 servicios</p>
+            <p class="text-sm text-gray-500" id="weekly-insumos">0 insumos registrados</p>
+          </div>
+          <div class="bg-gray-50 p-4 rounded-lg">
+            <h3 class="text-sm font-semibold text-gray-700 mb-2">Mes</h3>
+            <p class="text-2xl font-bold text-barber-primary" id="monthly-services">0 servicios</p>
+            <p class="text-sm text-gray-500" id="monthly-insumos">0 insumos registrados</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+          <div class="bg-gray-50 p-4 rounded-lg">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Últimas reservas</h3>
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-100">
+                  <tr>
+                    <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha</th>
+                    <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Servicio</th>
+                    <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pago</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-reservations" class="bg-white divide-y divide-gray-200"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="bg-gray-50 p-4 rounded-lg">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Últimos insumos</h3>
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-100">
+                  <tr>
+                    <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha</th>
+                    <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Insumo</th>
+                    <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cantidad</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-insumos" class="bg-white divide-y divide-gray-200"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
      
+      <!-- Transactions and Inventory -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+          <h2 class="text-xl font-semibold text-gray-800 mb-4">Resumen semanal de ingresos y gastos</h2>
+          <canvas id="financeChart" height="180"></canvas>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+          <h2 class="text-xl font-semibold text-gray-800 mb-4">Distribución de inventario</h2>
+          <canvas id="inventoryChart" height="180"></canvas>
+        </div>
+      </div>
+
       <!-- Transactions and Inventory -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Recent Transactions -->
@@ -159,32 +262,7 @@
                   <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Monto</th>
                 </tr>
               </thead>
-              <tbody class="bg-white divide-y divide-gray-200">
-                <tr>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Hoy</td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Corte Clásico x2</td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Ingreso</span>
-                  </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">$5.0000</td>
-                </tr>
-                <tr>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Hoy</td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Compra productos</td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Gasto</span>
-                  </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">$12.0000</td>
-                </tr>
-                <tr>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Ayer</td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Afeitado de Barba</td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Ingreso</span>
-                  </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">$20.000</td>
-                </tr>
-              </tbody>
+              <tbody id="registro-diario-body" class="bg-white divide-y divide-gray-200"></tbody>
             </table>
           </div>
         </div>
@@ -238,6 +316,40 @@
           </div>
         </div>
       </div>
+
+      <!-- Insumos Log -->
+      <div class="bg-white p-6 rounded-lg shadow-sm mt-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4 gap-4">
+          <div>
+            <h2 class="text-xl font-semibold text-gray-800">Registro de insumos</h2>
+            <p class="text-sm text-gray-500">Guarda consumos de productos para reflejar el inventario diario, semanal y mensual.</p>
+          </div>
+        </div>
+        <form id="insumos-form" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2" for="insumo-fecha">Fecha</label>
+            <input id="insumo-fecha" type="date" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-barber-highlight">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2" for="insumo-nombre">Insumo</label>
+            <input id="insumo-nombre" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-barber-highlight" placeholder="Ej. Toallas desechables">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2" for="insumo-cantidad">Cantidad</label>
+            <input id="insumo-cantidad" type="number" min="1" step="1" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-barber-highlight" placeholder="Ej. 3">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2" for="insumo-unidad">Unidad</label>
+            <input id="insumo-unidad" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-barber-highlight" placeholder="Ej. unidades">
+          </div>
+          <div class="md:col-span-4 flex flex-col sm:flex-row sm:items-center gap-3">
+            <button type="submit" class="bg-barber-accent hover:bg-barber-primary text-white px-6 py-2 rounded transition-all">
+              Guardar insumo
+            </button>
+            <span id="insumo-status" class="text-sm text-green-600 hidden">Insumo guardado correctamente.</span>
+          </div>
+        </form>
+      </div>
       
       <!-- Monthly Report Section -->
       <div class="bg-white p-6 rounded-lg shadow-sm mt-8">
@@ -284,7 +396,7 @@
         <div class="flex flex-col md:flex-row justify-between items-center">
           <div class="flex items-center space-x-4 mb-4 md:mb-0">
             <i data-feather="scissors" class="w-8 h-8 text-barber-highlight"></i>
-            <span class="font-bold text-xl">The Fancy Barber</span>
+            <span class="font-bold text-xl" data-shop-name>The Fancy Barber</span>
           </div>
           <p class="text-gray-400">© 2023 VictorBarber. Todos los derechos reservados.</p>
         </div>
@@ -307,125 +419,472 @@
     </div>
 
     <script>
+      const DEFAULT_CONFIG = {
+        shopName: 'VictorBarber',
+        services: {
+          'corte-clasico': { name: 'Corte Clásico', price: 14000, imageUrl: 'imagenes/corte1.jpeg' },
+          'afeitado-barba': { name: 'Afeitado de Barba', price: 8000, imageUrl: 'imagenes/barba.jpeg' },
+          'depilacion-cejas': { name: 'Depilación de cejas', price: 5000, imageUrl: 'imagenes/cejas.jpeg' },
+          'corte-barba': { name: 'Corte y Barba', price: 18000, imageUrl: 'imagenes/corte5.jpeg' },
+          'cejas-semipermanentes': { name: 'Cejas Semipermanentes', price: 12000, imageUrl: 'imagenes/cejas2.jpeg' },
+          'tinte': { name: 'Tinte', price: 20000, imageUrl: 'imagenes/tinte2.jpeg' }
+        }
+      };
+
+      const getStoredConfig = () => {
+        try {
+          return JSON.parse(localStorage.getItem('barberiaConfig')) || {};
+        } catch (error) {
+          return {};
+        }
+      };
+
+      const getMergedConfig = () => {
+        const stored = getStoredConfig();
+        return {
+          ...DEFAULT_CONFIG,
+          ...stored,
+          services: {
+            ...DEFAULT_CONFIG.services,
+            ...(stored.services || {})
+          }
+        };
+      };
+
+      const formatPrice = (value) => new Intl.NumberFormat('es-CO').format(value);
+
+      const getStoredList = (key) => {
+        try {
+          return JSON.parse(localStorage.getItem(key)) || [];
+        } catch (error) {
+          return [];
+        }
+      };
+
+      const saveList = (key, list) => {
+        localStorage.setItem(key, JSON.stringify(list));
+      };
+
+      const parseISODate = (dateValue) => {
+        if (!dateValue) {
+          return null;
+        }
+        const [year, month, day] = dateValue.split('-').map(Number);
+        return new Date(year, month - 1, day);
+      };
+
+      const isWithinRange = (dateValue, start, end) => {
+        if (!dateValue) return false;
+        const date = parseISODate(dateValue);
+        if (!date) return false;
+        return date >= start && date <= end;
+      };
+
+      const getDateRanges = () => {
+        const today = new Date();
+        const dayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        const dayEnd = new Date(dayStart);
+        dayEnd.setHours(23, 59, 59, 999);
+
+        const weekStart = new Date(dayStart);
+        const dayOfWeek = (weekStart.getDay() + 6) % 7;
+        weekStart.setDate(weekStart.getDate() - dayOfWeek);
+        const weekEnd = new Date(weekStart);
+        weekEnd.setDate(weekStart.getDate() + 6);
+        weekEnd.setHours(23, 59, 59, 999);
+
+        const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+        const monthEnd = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+        monthEnd.setHours(23, 59, 59, 999);
+
+        return {
+          day: { start: dayStart, end: dayEnd },
+          week: { start: weekStart, end: weekEnd },
+          month: { start: monthStart, end: monthEnd }
+        };
+      };
+
+      const renderServiceFields = (config) => {
+        const container = document.getElementById('service-price-fields');
+        if (!container) return;
+        container.innerHTML = '';
+        Object.entries(config.services).forEach(([id, service]) => {
+          const field = document.createElement('div');
+          field.innerHTML = `
+            <label class="block text-sm font-medium text-gray-700 mb-2" for="service-${id}-price">
+              ${service.name}
+            </label>
+            <div class="grid grid-cols-1 gap-3">
+              <input
+                id="service-${id}-price"
+                data-service-id="${id}"
+                data-service-field="price"
+                type="number"
+                min="0"
+                step="500"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-barber-highlight"
+                value="${service.price}"
+              />
+              <input
+                id="service-${id}-image"
+                data-service-id="${id}"
+                data-service-field="imageUrl"
+                type="url"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-barber-highlight"
+                value="${service.imageUrl || ''}"
+                placeholder="URL de la imagen"
+              />
+            </div>
+          `;
+          container.appendChild(field);
+        });
+      };
+
+      const updateShopName = (name) => {
+        document.querySelectorAll('[data-shop-name]').forEach((element) => {
+          element.textContent = name;
+        });
+      };
+
+      const updateInventorySummary = () => {
+        const reservas = getStoredList('barberiaReservas');
+        const insumos = getStoredList('barberiaInsumos');
+        const ranges = getDateRanges();
+
+        const dailyServices = reservas.filter((res) => isWithinRange(res.date, ranges.day.start, ranges.day.end));
+        const weeklyServices = reservas.filter((res) => isWithinRange(res.date, ranges.week.start, ranges.week.end));
+        const monthlyServices = reservas.filter((res) => isWithinRange(res.date, ranges.month.start, ranges.month.end));
+
+        const dailyInsumos = insumos.filter((item) => isWithinRange(item.date, ranges.day.start, ranges.day.end));
+        const weeklyInsumos = insumos.filter((item) => isWithinRange(item.date, ranges.week.start, ranges.week.end));
+        const monthlyInsumos = insumos.filter((item) => isWithinRange(item.date, ranges.month.start, ranges.month.end));
+
+        const setText = (id, text) => {
+          const element = document.getElementById(id);
+          if (element) {
+            element.textContent = text;
+          }
+        };
+
+        setText('daily-services', `${dailyServices.length} servicios`);
+        setText('weekly-services', `${weeklyServices.length} servicios`);
+        setText('monthly-services', `${monthlyServices.length} servicios`);
+        setText('daily-insumos', `${dailyInsumos.length} insumos registrados`);
+        setText('weekly-insumos', `${weeklyInsumos.length} insumos registrados`);
+        setText('monthly-insumos', `${monthlyInsumos.length} insumos registrados`);
+
+        const recentReservationsBody = document.getElementById('recent-reservations');
+        if (recentReservationsBody) {
+          recentReservationsBody.innerHTML = '';
+          reservas
+            .slice()
+            .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+            .slice(0, 5)
+            .forEach((res) => {
+              const row = document.createElement('tr');
+              row.innerHTML = `
+                <td class="px-4 py-2 text-sm text-gray-500">${res.date || '-'}</td>
+                <td class="px-4 py-2 text-sm font-medium text-gray-900">${res.serviceName || res.serviceId}</td>
+                <td class="px-4 py-2 text-sm text-gray-500">${res.paymentMethod || '-'}</td>
+              `;
+              recentReservationsBody.appendChild(row);
+            });
+        }
+
+        const recentInsumosBody = document.getElementById('recent-insumos');
+        if (recentInsumosBody) {
+          recentInsumosBody.innerHTML = '';
+          insumos
+            .slice()
+            .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+            .slice(0, 5)
+            .forEach((item) => {
+              const row = document.createElement('tr');
+              row.innerHTML = `
+                <td class="px-4 py-2 text-sm text-gray-500">${item.date || '-'}</td>
+                <td class="px-4 py-2 text-sm font-medium text-gray-900">${item.name}</td>
+                <td class="px-4 py-2 text-sm text-gray-500">${item.quantity} ${item.unit || ''}</td>
+              `;
+              recentInsumosBody.appendChild(row);
+            });
+        }
+
+        const registroBody = document.getElementById('registro-diario-body');
+        if (registroBody) {
+          registroBody.innerHTML = '';
+          const events = [
+            ...reservas.map((res) => ({
+              date: res.date,
+              description: res.serviceName || res.serviceId,
+              type: 'Ingreso',
+              amount: res.price ? `$${formatPrice(res.price)}` : '-'
+            })),
+            ...insumos.map((item) => ({
+              date: item.date,
+              description: item.name,
+              type: 'Insumo',
+              amount: `${item.quantity} ${item.unit || ''}`
+            }))
+          ]
+            .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+            .slice(0, 6);
+
+          events.forEach((entry) => {
+            const row = document.createElement('tr');
+            const badgeClass =
+              entry.type === 'Ingreso'
+                ? 'bg-green-100 text-green-800'
+                : 'bg-blue-100 text-blue-800';
+            row.innerHTML = `
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${entry.date || '-'}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${entry.description}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${badgeClass}">
+                  ${entry.type}
+                </span>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${entry.amount}</td>
+            `;
+            registroBody.appendChild(row);
+          });
+        }
+      };
+
       // Mobile menu toggle
       const mobileMenuButton = document.querySelector('.mobile-menu-button');
       const mobileMenu = document.querySelector('.mobile-menu');
       const mobileMenuClose = document.querySelector('.mobile-menu-close');
-      
-      mobileMenuButton.addEventListener('click', () => {
-        mobileMenu.classList.remove('hidden');
-      });
-      
-      mobileMenuClose.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-      });
-      
+
+      if (mobileMenuButton && mobileMenu) {
+        mobileMenuButton.addEventListener('click', () => {
+          mobileMenu.classList.remove('hidden');
+        });
+      }
+
+      if (mobileMenuClose && mobileMenu) {
+        mobileMenuClose.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      }
+
       // Initialize Feather Icons
       feather.replace();
-      
+
       // Charts
       document.addEventListener('DOMContentLoaded', function() {
-        // Finance Chart
-        const financeCtx = document.getElementById('financeChart').getContext('2d');
-        const financeChart = new Chart(financeCtx, {
-          type: 'bar',
-          data: {
-            labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
-            datasets: [
-              {
-                label: 'Ingresos',
-                data: [450, 520, 480, 620, 750, 900],
-                backgroundColor: '#10B981',
-                borderRadius: 4
-              },
-              {
-                label: 'Gastos',
-                data: [120, 150, 90, 200, 180, 100],
-                backgroundColor: '#EF4444',
-                borderRadius: 4
+        const config = getMergedConfig();
+        updateShopName(config.shopName);
+        renderServiceFields(config);
+
+        const shopNameInput = document.getElementById('shop-name-input');
+        if (shopNameInput) {
+          shopNameInput.value = config.shopName;
+        }
+
+        const adminForm = document.getElementById('admin-settings-form');
+        const status = document.getElementById('admin-save-status');
+        if (adminForm) {
+          adminForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const updatedConfig = getMergedConfig();
+            if (shopNameInput) {
+              updatedConfig.shopName = shopNameInput.value.trim() || DEFAULT_CONFIG.shopName;
+            }
+            document.querySelectorAll('[data-service-id]').forEach((input) => {
+              const serviceId = input.dataset.serviceId;
+              const field = input.dataset.serviceField;
+              if (!serviceId || !field) {
+                return;
               }
-            ]
-          },
-          options: {
-            responsive: true,
-            plugins: {
-              legend: {
-                position: 'top',
-              },
+              if (field === 'price') {
+                const value = Number(input.value);
+                if (Number.isFinite(value)) {
+                  updatedConfig.services[serviceId] = {
+                    ...updatedConfig.services[serviceId],
+                    price: value
+                  };
+                }
+              } else if (field === 'imageUrl') {
+                const value = input.value.trim();
+                updatedConfig.services[serviceId] = {
+                  ...updatedConfig.services[serviceId],
+                  imageUrl: value || updatedConfig.services[serviceId].imageUrl
+                };
+              }
+            });
+            localStorage.setItem('barberiaConfig', JSON.stringify(updatedConfig));
+            updateShopName(updatedConfig.shopName);
+            renderServiceFields(updatedConfig);
+            if (status) {
+              status.classList.remove('hidden');
+              setTimeout(() => status.classList.add('hidden'), 2500);
+            }
+          });
+        }
+
+        const resetButton = document.getElementById('reset-config');
+        if (resetButton) {
+          resetButton.addEventListener('click', () => {
+            localStorage.removeItem('barberiaConfig');
+            const resetConfig = getMergedConfig();
+            if (shopNameInput) {
+              shopNameInput.value = resetConfig.shopName;
+            }
+            updateShopName(resetConfig.shopName);
+            renderServiceFields(resetConfig);
+          });
+        }
+
+        const insumosForm = document.getElementById('insumos-form');
+        const insumoStatus = document.getElementById('insumo-status');
+        const insumoFecha = document.getElementById('insumo-fecha');
+        const insumoNombre = document.getElementById('insumo-nombre');
+        const insumoCantidad = document.getElementById('insumo-cantidad');
+        const insumoUnidad = document.getElementById('insumo-unidad');
+
+        if (insumoFecha) {
+          const today = new Date();
+          insumoFecha.value = today.toISOString().split('T')[0];
+        }
+
+        if (insumosForm) {
+          insumosForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const name = insumoNombre.value.trim();
+            const quantity = Number(insumoCantidad.value);
+            if (!name || !Number.isFinite(quantity) || quantity <= 0) {
+              alert('Completa el nombre y cantidad del insumo.');
+              return;
+            }
+            const insumos = getStoredList('barberiaInsumos');
+            insumos.push({
+              id: Date.now(),
+              date: insumoFecha.value,
+              name,
+              quantity,
+              unit: insumoUnidad.value.trim()
+            });
+            saveList('barberiaInsumos', insumos);
+            insumoNombre.value = '';
+            insumoCantidad.value = '';
+            insumoUnidad.value = '';
+            if (insumoStatus) {
+              insumoStatus.classList.remove('hidden');
+              setTimeout(() => insumoStatus.classList.add('hidden'), 2500);
+            }
+            updateInventorySummary();
+          });
+        }
+
+        updateInventorySummary();
+
+        const financeCanvas = document.getElementById('financeChart');
+        if (financeCanvas) {
+          const financeCtx = financeCanvas.getContext('2d');
+          new Chart(financeCtx, {
+            type: 'bar',
+            data: {
+              labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+              datasets: [
+                {
+                  label: 'Ingresos',
+                  data: [450, 520, 480, 620, 750, 900],
+                  backgroundColor: '#10B981',
+                  borderRadius: 4
+                },
+                {
+                  label: 'Gastos',
+                  data: [120, 150, 90, 200, 180, 100],
+                  backgroundColor: '#EF4444',
+                  borderRadius: 4
+                }
+              ]
             },
-            scales: {
-              y: {
-                beginAtZero: true
+            options: {
+              responsive: true,
+              plugins: {
+                legend: {
+                  position: 'top'
+                }
+              },
+              scales: {
+                y: {
+                  beginAtZero: true
+                }
               }
             }
-          }
-        });
-        
-        // Inventory Chart
-        const inventoryCtx = document.getElementById('inventoryChart').getContext('2d');
-        const inventoryChart = new Chart(inventoryCtx, {
-          type: 'doughnut',
-          data: {
-            labels: ['Disponible', 'Por agotarse', 'Bajo stock'],
-            datasets: [{
-              data: [32, 5, 10],
-              backgroundColor: [
-                '#10B981',
-                '#F59E0B',
-                '#EF4444'
-              ],
-              borderWidth: 0
-            }]
-          },
-          options: {
-            responsive: true,
-            plugins: {
-              legend: {
-                position: 'bottom',
-              }
-            }
-          }
-        });
-        
-        // Monthly Chart
-        const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
-        const monthlyChart = new Chart(monthlyCtx, {
-          type: 'line',
-          data: {
-            labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
-            datasets: [
-              {
-                label: 'Ingresos',
-                data: [1200, 1400, 1600, 2200],
-                borderColor: '#10B981',
-                backgroundColor: 'rgba(16, 185, 129, 0.1)',
-                fill: true,
-                tension: 0.3
-              },
-              {
-                label: 'Gastos',
-                data: [400, 300, 250, 280],
-                borderColor: '#EF4444',
-                backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                fill: true,
-                tension: 0.3
-              }
-            ]
-          },
-          options: {
-            responsive: true,
-            plugins: {
-              legend: {
-                position: 'top',
-              },
+          });
+        }
+
+        const inventoryCanvas = document.getElementById('inventoryChart');
+        if (inventoryCanvas) {
+          const inventoryCtx = inventoryCanvas.getContext('2d');
+          new Chart(inventoryCtx, {
+            type: 'doughnut',
+            data: {
+              labels: ['Disponible', 'Por agotarse', 'Bajo stock'],
+              datasets: [{
+                data: [32, 5, 10],
+                backgroundColor: [
+                  '#10B981',
+                  '#F59E0B',
+                  '#EF4444'
+                ],
+                borderWidth: 0
+              }]
             },
-            scales: {
-              y: {
-                beginAtZero: true
+            options: {
+              responsive: true,
+              plugins: {
+                legend: {
+                  position: 'bottom'
+                }
               }
             }
-          }
-        });
+          });
+        }
+
+        const monthlyCanvas = document.getElementById('monthlyChart');
+        if (monthlyCanvas) {
+          const monthlyCtx = monthlyCanvas.getContext('2d');
+          new Chart(monthlyCtx, {
+            type: 'line',
+            data: {
+              labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
+              datasets: [
+                {
+                  label: 'Ingresos',
+                  data: [1200, 1400, 1600, 2200],
+                  borderColor: '#10B981',
+                  backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                  fill: true,
+                  tension: 0.3
+                },
+                {
+                  label: 'Gastos',
+                  data: [400, 300, 250, 280],
+                  borderColor: '#EF4444',
+                  backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                  fill: true,
+                  tension: 0.3
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: {
+                legend: {
+                  position: 'top'
+                }
+              },
+              scales: {
+                y: {
+                  beginAtZero: true
+                }
+              }
+            }
+          });
+        }
       });
     </script>
 </body>

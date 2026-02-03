@@ -44,7 +44,7 @@
         <div class="flex items-center justify-between">
           <div class="flex items-center space-x-4">
             <i data-feather="scissors" class="w-8 h-8 text-barber-highlight"></i>
-            <span class="font-bold text-2xl">VictorBarber</span>
+            <span class="font-bold text-2xl" data-shop-name>VictorBarber</span>
           </div>
           <div class="hidden md:flex items-center space-x-8">
             <a href="index.html" class="nav-link text-gray-300 hover:text-barber-highlight transition-all">Inicio</a>
@@ -97,7 +97,7 @@
         <div class="flex flex-col md:flex-row justify-between items-center">
           <div class="flex items-center space-x-4 mb-4 md:mb-0">
             <i data-feather="scissors" class="w-8 h-8 text-barber-highlight"></i>
-            <span class="font-bold text-xl">VictorBarber</span>
+            <span class="font-bold text-xl" data-shop-name>VictorBarber</span>
           </div>
           <p class="text-gray-400">© 2025 HDPB. Todos los derechos reservados.</p>
         </div>
@@ -125,12 +125,37 @@
       const mobileMenu = document.querySelector('.mobile-menu');
       const mobileMenuClose = document.querySelector('.mobile-menu-close');
       
-      mobileMenuButton.addEventListener('click', () => {
-        mobileMenu.classList.remove('hidden');
-      });
+      if (mobileMenuButton && mobileMenu) {
+        mobileMenuButton.addEventListener('click', () => {
+          mobileMenu.classList.remove('hidden');
+        });
+      }
       
-      mobileMenuClose.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
+      if (mobileMenuClose && mobileMenu) {
+        mobileMenuClose.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      }
+
+      const DEFAULT_CONFIG = {
+        shopName: 'VictorBarber'
+      };
+
+      const getStoredConfig = () => {
+        try {
+          return JSON.parse(localStorage.getItem('barberiaConfig')) || {};
+        } catch (error) {
+          return {};
+        }
+      };
+
+      const config = {
+        ...DEFAULT_CONFIG,
+        ...getStoredConfig()
+      };
+
+      document.querySelectorAll('[data-shop-name]').forEach((element) => {
+        element.textContent = config.shopName;
       });
       
       // Initialize Feather Icons

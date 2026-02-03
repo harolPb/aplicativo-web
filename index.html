@@ -53,7 +53,7 @@
         <div class="flex items-center justify-between">
           <div class="flex items-center space-x-4">
             <i data-feather="scissors" class="w-8 h-8 text-barber-highlight"></i>
-            <span class="font-bold text-2xl">VictorBarber</span>
+            <span class="font-bold text-2xl" data-shop-name>VictorBarber</span>
           </div>
           <div class="hidden md:flex items-center space-x-8">
             <a href="index.html" class="nav-link text-white hover:text-barber-highlight transition-all">Inicio</a>
@@ -95,13 +95,13 @@
           <!-- Service 1 -->
           <div class="service-card bg-white rounded-lg shadow-md overflow-hidden transition-all">
             <div class="h-48 overflow-hidden">
-              <img src="imagenes/corte1.jpeg" alt="Corte Clásico" class="w-full h-full object-cover">
+              <img src="imagenes/corte1.jpeg" alt="Corte Clásico" class="w-full h-full object-cover service-image" data-service-id="corte-clasico">
             </div>
             <div class="p-6">
               <h3 class="text-xl font-bold mb-2 text-barber-primary">Corte Clásico</h3>
               <p class="text-gray-600 mb-4">El corte de cabello tradicional con tijera y máquina, terminado con un afeitado al ras con navaja.</p>
               <div class="flex justify-between items-center">
-                <span class="text-lg font-bold text-barber-highlight">$14.000</span>
+                <span class="text-lg font-bold text-barber-highlight service-price" data-service-id="corte-clasico">$14.000</span>
                 <button class="bg-barber-accent hover:bg-barber-primary text-white px-4 py-2 rounded-full transition-all">Reservar</button>
               </div>
             </div>
@@ -110,13 +110,13 @@
           <!-- Service 2 -->
           <div class="service-card bg-white rounded-lg shadow-md overflow-hidden transition-all">
             <div class="h-48 overflow-hidden"> 
-              <img src="imagenes/barba.jpeg" alt="Afeitado de Barba" class="w-full h-full object-cover">
+              <img src="imagenes/barba.jpeg" alt="Afeitado de Barba" class="w-full h-full object-cover service-image" data-service-id="afeitado-barba">
             </div>
             <div class="p-6">
               <h3 class="text-xl font-bold mb-2 text-barber-primary">Afeitado de Barba</h3>
               <p class="text-gray-600 mb-4">Un afeitado clásico con toallas calientes, espuma caliente y un acabado con loción refrescante.</p>
               <div class="flex justify-between items-center">
-                <span class="text-lg font-bold text-barber-highlight">$8.000</span>
+                <span class="text-lg font-bold text-barber-highlight service-price" data-service-id="afeitado-barba">$8.000</span>
                 <button class="bg-barber-accent hover:bg-barber-primary text-white px-4 py-2 rounded-full transition-all">Reservar</button>
               </div>
             </div>
@@ -125,13 +125,13 @@
           <!-- Service 3 -->
           <div class="service-card bg-white rounded-lg shadow-md overflow-hidden transition-all">
             <div class="h-48 overflow-hidden">
-              <img src="imagenes/cejas.jpeg" alt="Depilacion de cejas " class="w-full h-full object-cover">
+              <img src="imagenes/cejas.jpeg" alt="Depilacion de cejas " class="w-full h-full object-cover service-image" data-service-id="depilacion-cejas">
             </div>
             <div class="p-6">
               <h3 class="text-xl font-bold mb-2 text-barber-primary">Depilacion de cejas</h3>
               <p class="text-gray-600 mb-4">El diseño de cejas,es una solución natural y duradera para el realce de las cejas.</p>
               <div class="flex justify-between items-center">
-                <span class="text-lg font-bold text-barber-highlight">$5.000</span>
+                <span class="text-lg font-bold text-barber-highlight service-price" data-service-id="depilacion-cejas">$5.000</span>
                 <button class="bg-barber-accent hover:bg-barber-primary text-white px-4 py-2 rounded-full transition-all">Reservar</button>
               </div>
             </div>
@@ -289,9 +289,63 @@
         mobileMenu.classList.add('hidden');
       });
       
+      const DEFAULT_CONFIG = {
+        shopName: 'VictorBarber',
+        services: {
+          'corte-clasico': { name: 'Corte Clásico', price: 14000, imageUrl: 'imagenes/corte1.jpeg' },
+          'afeitado-barba': { name: 'Afeitado de Barba', price: 8000, imageUrl: 'imagenes/barba.jpeg' },
+          'depilacion-cejas': { name: 'Depilación de cejas', price: 5000, imageUrl: 'imagenes/cejas.jpeg' },
+          'corte-barba': { name: 'Corte y Barba', price: 18000, imageUrl: 'imagenes/corte5.jpeg' },
+          'cejas-semipermanentes': { name: 'Cejas Semipermanentes', price: 12000, imageUrl: 'imagenes/cejas2.jpeg' },
+          'tinte': { name: 'Tinte', price: 20000, imageUrl: 'imagenes/tinte2.jpeg' }
+        }
+      };
+
+      const getStoredConfig = () => {
+        try {
+          return JSON.parse(localStorage.getItem('barberiaConfig')) || {};
+        } catch (error) {
+          return {};
+        }
+      };
+
+      const getMergedConfig = () => {
+        const stored = getStoredConfig();
+        return {
+          ...DEFAULT_CONFIG,
+          ...stored,
+          services: {
+            ...DEFAULT_CONFIG.services,
+            ...(stored.services || {})
+          }
+        };
+      };
+
+      const formatPrice = (value) => new Intl.NumberFormat('es-CO').format(value);
+
+      const config = getMergedConfig();
+      document.querySelectorAll('[data-shop-name]').forEach((element) => {
+        element.textContent = config.shopName;
+      });
+
+      document.querySelectorAll('.service-price').forEach((element) => {
+        const serviceId = element.dataset.serviceId;
+        const service = config.services[serviceId];
+        if (service) {
+          element.textContent = `$${formatPrice(service.price)}`;
+        }
+      });
+
+      document.querySelectorAll('.service-image').forEach((element) => {
+        const serviceId = element.dataset.serviceId;
+        const service = config.services[serviceId];
+        if (service?.imageUrl) {
+          element.src = service.imageUrl;
+        }
+      });
+
       // Initialize Feather Icons
       feather.replace();
     </script>
-<script src="script.js"></script>
 </body>
 </html>
